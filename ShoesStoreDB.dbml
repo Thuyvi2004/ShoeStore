@@ -1,0 +1,128 @@
+﻿<?xml version="1.0" encoding="utf-8"?><Database Name="ShoeStore" Class="ShoesStoreDBDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="AppSettings" ConnectionString="Data Source=LAPTOP-69C9DS6H\SQLEXPRESS;Initial Catalog=ShoeStore;Integrated Security=True;Trust Server Certificate=True" SettingsObjectName="ShoeStore.Properties.Settings" SettingsPropertyName="ShoeStoreConnectionString1" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.CHITIETHOADON" Member="CHITIETHOADONs">
+    <Type Name="CHITIETHOADON">
+      <Column Name="idCTHD" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idHD" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="idGiay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="soLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="donGia" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="thanhTien" Type="System.Double" DbType="Float" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="GIAY_CHITIETHOADON" Member="GIAY" ThisKey="idGiay" OtherKey="idGiay" Type="GIAY" IsForeignKey="true" />
+      <Association Name="HOADON_CHITIETHOADON" Member="HOADON" ThisKey="idHD" OtherKey="idHD" Type="HOADON" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.CHITIETNHAPKHO" Member="CHITIETNHAPKHOs">
+    <Type Name="CHITIETNHAPKHO">
+      <Column Name="idCTNK" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idNhapKho" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="idGiay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="soLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="donGia" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="thanhTien" Type="System.Double" DbType="Float" IsDbGenerated="true" CanBeNull="true" UpdateCheck="Never" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="GIAY_CHITIETNHAPKHO" Member="GIAY" ThisKey="idGiay" OtherKey="idGiay" Type="GIAY" IsForeignKey="true" />
+      <Association Name="NHAPKHO_CHITIETNHAPKHO" Member="NHAPKHO" ThisKey="idNhapKho" OtherKey="idNhapKho" Type="NHAPKHO" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.GIAY" Member="GIAYs">
+    <Type Name="GIAY">
+      <Column Name="idGiay" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="maGiay" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="idLoaiGiay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="mauSac" Type="System.String" DbType="NVarChar(20)" CanBeNull="true" />
+      <Column Name="size" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="soLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="giaBan" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="GIAY_CHITIETHOADON" Member="CHITIETHOADONs" ThisKey="idGiay" OtherKey="idGiay" Type="CHITIETHOADON" />
+      <Association Name="GIAY_CHITIETNHAPKHO" Member="CHITIETNHAPKHOs" ThisKey="idGiay" OtherKey="idGiay" Type="CHITIETNHAPKHO" />
+      <Association Name="LOAIGIAY_GIAY" Member="LOAIGIAY" ThisKey="idLoaiGiay" OtherKey="idLoaiGiay" Type="LOAIGIAY" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HANGGIAY" Member="HANGGIAYs">
+    <Type Name="HANGGIAY">
+      <Column Name="idHangGiay" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="tenHangGiay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="HANGGIAY_LOAIGIAY" Member="LOAIGIAYs" ThisKey="idHangGiay" OtherKey="idHangGiay" Type="LOAIGIAY" />
+    </Type>
+  </Table>
+  <Table Name="dbo.HOADON" Member="HOADONs">
+    <Type Name="HOADON">
+      <Column Name="idHD" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idNV" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="idKH" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ngayIn" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="soLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tongTien" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="HOADON_CHITIETHOADON" Member="CHITIETHOADONs" ThisKey="idHD" OtherKey="idHD" Type="CHITIETHOADON" />
+      <Association Name="KHACHHANG_HOADON" Member="KHACHHANG" ThisKey="idKH" OtherKey="idKH" Type="KHACHHANG" IsForeignKey="true" />
+      <Association Name="NHANVIEN_HOADON" Member="NHANVIEN" ThisKey="idNV" OtherKey="idNV" Type="NHANVIEN" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.KHACHHANG" Member="KHACHHANGs">
+    <Type Name="KHACHHANG">
+      <Column Name="idKH" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="tenKH" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="sdt" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="tongTien" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="KHACHHANG_HOADON" Member="HOADONs" ThisKey="idKH" OtherKey="idKH" Type="HOADON" />
+    </Type>
+  </Table>
+  <Table Name="dbo.LOAIGIAY" Member="LOAIGIAYs">
+    <Type Name="LOAIGIAY">
+      <Column Name="idLoaiGiay" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="maLoaiGiay" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="idHangGiay" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tenLoaiGiay" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="soLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="linkImage" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="LOAIGIAY_GIAY" Member="GIAYs" ThisKey="idLoaiGiay" OtherKey="idLoaiGiay" Type="GIAY" />
+      <Association Name="HANGGIAY_LOAIGIAY" Member="HANGGIAY" ThisKey="idHangGiay" OtherKey="idHangGiay" Type="HANGGIAY" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NHACUNGCAP" Member="NHACUNGCAPs">
+    <Type Name="NHACUNGCAP">
+      <Column Name="idNCC" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="tenNCC" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="diaChi" Type="System.String" DbType="NVarChar(100)" CanBeNull="true" />
+      <Column Name="sdt" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="email" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="NHACUNGCAP_NHAPKHO" Member="NHAPKHOs" ThisKey="idNCC" OtherKey="idNCC" Type="NHAPKHO" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NHAPKHO" Member="NHAPKHOs">
+    <Type Name="NHAPKHO">
+      <Column Name="idNhapKho" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="idNV" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="idNCC" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="ngayNhapKho" Type="System.DateTime" DbType="Date" CanBeNull="true" />
+      <Column Name="soLuong" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="tongTien" Type="System.Double" DbType="Float" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="NHAPKHO_CHITIETNHAPKHO" Member="CHITIETNHAPKHOs" ThisKey="idNhapKho" OtherKey="idNhapKho" Type="CHITIETNHAPKHO" />
+      <Association Name="NHACUNGCAP_NHAPKHO" Member="NHACUNGCAP" ThisKey="idNCC" OtherKey="idNCC" Type="NHACUNGCAP" IsForeignKey="true" />
+      <Association Name="NHANVIEN_NHAPKHO" Member="NHANVIEN" ThisKey="idNV" OtherKey="idNV" Type="NHANVIEN" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="dbo.NHANVIEN" Member="NHANVIENs">
+    <Type Name="NHANVIEN">
+      <Column Name="idNV" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="tenNV" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="username" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="password" Type="System.String" DbType="NVarChar(30)" CanBeNull="true" />
+      <Column Name="sdt" Type="System.String" DbType="NVarChar(15)" CanBeNull="true" />
+      <Column Name="email" Type="System.String" DbType="NVarChar(50)" CanBeNull="true" />
+      <Column Name="phanQuyen" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="status" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Association Name="NHANVIEN_HOADON" Member="HOADONs" ThisKey="idNV" OtherKey="idNV" Type="HOADON" />
+      <Association Name="NHANVIEN_NHAPKHO" Member="NHAPKHOs" ThisKey="idNV" OtherKey="idNV" Type="NHAPKHO" />
+    </Type>
+  </Table>
+</Database>
